@@ -1,0 +1,17 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Builds/
+/.vs/
+/.idea/
+/.serena/
+**/bin/
+**/obj/
+*.csproj.user
+*.sln
+*.slnx
+*.pidb
+*.booproj
+*.userprefs
