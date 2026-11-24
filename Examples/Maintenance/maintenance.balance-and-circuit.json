@@ -1,0 +1,43 @@
+{
+    "id": "station_shift_01",
+    "title": "Резервная шина станции",
+    "circuits": [
+        {
+            "id": "life_bus",
+            "label": "А — жизнеобеспечение",
+            "voltage": 24.0,
+            "continuity": true,
+            "faulty": false
+        },
+        {
+            "id": "reserve_relay",
+            "label": "Б — резервное реле",
+            "voltage": 0.0,
+            "continuity": false,
+            "faulty": true
+        },
+        {
+            "id": "science_bus",
+            "label": "В — научные приборы",
+            "voltage": 24.0,
+            "continuity": true,
+            "faulty": false
+        },
+        {
+            "id": "comms_reserve",
+            "label": "Г — резерв связи",
+            "voltage": 24.0,
+            "continuity": true,
+            "faulty": false
+        }
+    ],
+    "fullCapacity": 7,
+    "bypassCapacity": 6,
+    "anomalyLoss": 2,
+    "minLife": 1,
+    "minCooling": 1,
+    "initialMaxCooling": 1,
+    "emergencyMinCooling": 2,
+    "comfortableLife": 2,
+    "scienceGoal": 2
+}

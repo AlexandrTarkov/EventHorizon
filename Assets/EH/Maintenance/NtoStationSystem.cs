@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections;
 using EventHorizon.Maintenance;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -40,6 +41,16 @@ public sealed class NtoStationSystem : MonoBehaviour
             if(area.node=="day1.finale")area.require="финал_доступен && "+EmergencyFlag;
         Story.RegisterEvent("нто_начало_смены",()=>GameState.Set("нто_смена_началась",1));
         Story.RegisterEvent("нто_аномалия",BeginAnomaly);
+        Story.RegisterEvent("нто_вводный_инструктаж", ShowOpeningBriefing);
+    }
+    IEnumerator ShowOpeningBriefing()
+    {
+        const string tutorialSeen = "нто_обучение_показано";
+        if (GameState.Get(tutorialSeen) > 0) yield break;
+
+        NtoStationPanel.Open(NtoStationPanel.Page.Tutorial);
+        while (NtoStationPanel.IsOpen) yield return null;
+        GameState.Set(tutorialSeen, 1);
     }
     void OnDestroy(){if(Instance==this)Instance=null;}
     void Update()

@@ -49,7 +49,9 @@ public sealed class NtoStationPanel : MonoBehaviour
         }
         switch(page){case Page.Tutorial:Tutorial();break;case Page.Repair:Repair();break;case Page.Power:Power();break;case Page.Supplies:Supplies();break;default:Journal();break;}
         if(!string.IsNullOrEmpty(status))Label(status,40,724,1400,56,24,statusGood?new Color(.55f,.86f,.72f):new Color(1f,.65f,.55f));
-        Button("Вернуться на станцию",1050,784,410,46,Close);
+        string closeLabel = page == Page.Tutorial && Story.InputLocked
+            ? "Продолжить вступление" : "Вернуться на станцию";
+        Button(closeLabel,1050,784,410,46,Close);
     }
     void Header(string title,string subtitle)
     {
@@ -58,10 +60,10 @@ public sealed class NtoStationPanel : MonoBehaviour
     }
     void Tutorial()
     {
-        Header("Первая смена на станции","Исследуйте станцию, помогите экипажу и стабилизируйте резервное питание.");
+        Header("Памятка стажёра","Исследуйте станцию, помогите экипажу и стабилизируйте резервное питание.");
         Label("Нажатие на колёсико — поставить метку на полу или лестнице.\nЛКМ — взять предмет рядом или выбрать ячейку инвентаря.\nПКМ — поговорить, открыть дверь, осмотреть оборудование.\nДля ремонта удерживайте ПКМ с гаечным ключом в руке.",45,200,1400,230,30);
         Label("У щитка сначала сравните измерения и выберите способ ремонта. Предохранитель можно взять в шкафчике. Качество ремонта определит доступную мощность.\n\nКогда условия изменятся, прежний план придётся пересмотреть. Последствия будут видны по освещению, реакции экипажа и итогам смены.",45,470,1400,200,27);
-        Button("Открыть журнал задач",45,784,600,46,()=>Open(Page.Journal));
+        if (!Story.InputLocked) Button("Открыть журнал задач",45,784,600,46,()=>Open(Page.Journal));
     }
     void Repair()
     {

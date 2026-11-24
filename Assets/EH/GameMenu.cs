@@ -257,7 +257,7 @@ public sealed class GameMenu : MonoBehaviour
         }
         else
         {
-            var title = Label("Title", root, "ГОРИЗОНТ СОБЫТИЙ", 64, Ink);
+            var title = Label("Title", root, "EVENT HORIZON", 64, Ink);
             Rect(title.rectTransform, new Vector2(0.075f, 0.79f), new Vector2(0.92f, 0.91f));
         }
         heading = Label("Heading", root, "", 25, Muted);

@@ -15,7 +15,7 @@ public static class CommonMouseBuild
     {
         NtoBuildChecks.Validate();
         PlayerSettings.companyName="DefaultCompany";PlayerSettings.productName="Event Horizon";
-        PlayerSettings.bundleVersion="0.5.0";
+        PlayerSettings.bundleVersion="0.5.1";
         PlayerSettings.defaultScreenWidth=1600;PlayerSettings.defaultScreenHeight=900;
         PlayerSettings.runInBackground=true;
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(MainScene,true)};

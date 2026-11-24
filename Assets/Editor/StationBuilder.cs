@@ -32,6 +32,7 @@ public static class StationBuilder
         BuildProps(root);
         StoryBuilder.Build(root);
         LightingBuilder.Apply(root);
+        StationInteriorDressing.Apply(root);
 
         // Эффекты: пыль в отсеках, искры, вспышки.
         var fx = root.gameObject.AddComponent<FXHub>();
